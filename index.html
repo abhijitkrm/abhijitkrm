@@ -331,6 +331,10 @@ section { padding: 80px 0 0; }
         <div class="stat-value">5</div>
         <div class="stat-label">Languages</div>
       </div>
+      <div class="stat">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Upstream PRs</div>
+      </div>
     </div>
   </div>
 </div>
@@ -349,10 +353,11 @@ section { padding: 80px 0 0; }
           <span class="project-meta">Cosmos-EVM · Go</span>
           <span class="version">Private</span>
         </div>
-        <p class="project-desc">Cosmos-EVM port optimized for HFT trading. Custom HotStuff consensus (~200ms blocks), native CLOB module with parallel matching (103K TPS), trading mempool with P2P gossip.</p>
+        <p class="project-desc">Cosmos-EVM chain built for HFT trading: HotStuff consensus (switchable with CometBFT), native spot and perpetuals order book with a parallel matching engine, 1.18M spot / ~750K perps orders/s on one node at ~160 ms blocks, ~15 µs CPU per order.</p>
         <div class="project-tags">
           <span class="tag">HotStuff</span>
           <span class="tag">CLOB</span>
+          <span class="tag">Perps</span>
           <span class="tag">Precompiles</span>
           <span class="tag">In Progress</span>
         </div>
@@ -373,6 +378,7 @@ section { padding: 80px 0 0; }
         <div class="project-header">
           <span class="project-name">oxide</span>
           <span class="project-meta">L1 Stack · Rust</span>
+          <span class="version">Private</span>
         </div>
         <p class="project-desc">An ultra-low-latency, high-throughput L1 stack built on Rust from ground up using first principles aiming for HFT.</p>
         <div class="project-tags">
@@ -408,7 +414,7 @@ section { padding: 80px 0 0; }
       </a>
       <a href="/projects/cometcli" class="project-entry">
         <div class="project-header">
-          <span class="project-name">cometcli<span class="version">v0.5.0</span></span>
+          <span class="project-name">cometcli<span class="version">v0.8.2</span></span>
           <span class="project-meta">CLI · Go</span>
         </div>
         <p class="project-desc">An agentic SRE terminal for Cosmos-EVM validators.</p>
@@ -420,7 +426,7 @@ section { padding: 80px 0 0; }
       </a>
       <a href="/projects/cometduty" class="project-entry">
         <div class="project-header">
-          <span class="project-name">cometduty<span class="version">v0.2.0</span></span>
+          <span class="project-name">cometduty<span class="version">v0.4.0</span></span>
           <span class="project-meta">Daemon · Go</span>
         </div>
         <p class="project-desc">Monitoring and alerting daemon for Cosmos-EVM validators: missed-block detection, jail/tombstone watch, EVM execution checks, Prometheus metrics and alerts.</p>
@@ -433,13 +439,14 @@ section { padding: 80px 0 0; }
       <a href="/projects/faster" class="project-entry">
         <div class="project-header">
           <span class="project-name">faster</span>
-          <span class="project-meta">Explorer · Go/TS</span>
+          <span class="project-meta">EVM Data Stack · Rust/TS</span>
         </div>
-        <p class="project-desc">A high-performance, real-time EVM block explorer.</p>
-        <div class="project-tags">
-          <span class="tag">Go</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">EVM</span>
+        <p class="project-desc">Open-source chain data stack for EVM networks in one monorepo: a live block explorer, millisecond history queries over any block range, standard JSON-RPC with uncapped eth_getLogs, and a reorg-safe GraphQL indexer.</p>
+        <div class="project-langs">
+          <a href="https://github.com/abhijitkrm/faster/tree/main/faster-explorer">faster-explorer</a>
+          <a href="https://github.com/abhijitkrm/faster/tree/main/faster-sync">faster-sync <span class="perf">3.4 ms full-chain logs</span></a>
+          <a href="https://github.com/abhijitkrm/faster/tree/main/faster-rpc">faster-rpc <span class="perf">550/550 vs reth</span></a>
+          <a href="https://github.com/abhijitkrm/faster/tree/main/faster-index">faster-index</a>
         </div>
       </a>
       <a href="/projects/shrt" class="project-entry">
@@ -479,6 +486,66 @@ section { padding: 80px 0 0; }
         <div class="project-tags">
           <span class="tag">Shell</span>
           <span class="tag">CLI</span>
+        </div>
+      </a>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <h2 class="section-title">Open Source Contributions</h2>
+    </div>
+    <p class="project-desc" style="margin-top:0;margin-bottom:8px">Bugs found while running a live Cosmos-EVM testnet, reported upstream with a reproducing test, then fixed.</p>
+    <ul class="project-list">
+      <a href="https://github.com/cosmos/evm/pull/1324" class="project-entry">
+        <div class="project-header">
+          <span class="project-name">cosmos/evm #1324<span class="version">Merged</span></span>
+          <span class="project-meta">fix(server)</span>
+        </div>
+        <p class="project-desc">The EVM indexer retries blocks it fails to index instead of skipping them and stopping after a fetch error.</p>
+        <div class="project-tags">
+          <span class="tag">Issue #1323</span>
+        </div>
+      </a>
+      <a href="https://github.com/cosmos/evm/pull/1350" class="project-entry">
+        <div class="project-header">
+          <span class="project-name">cosmos/evm #1350<span class="version">Merged</span></span>
+          <span class="project-meta">fix(server)</span>
+        </div>
+        <p class="project-desc">Fixes a data race on latestBlock in the EVM indexer service.</p>
+        <div class="project-tags">
+          <span class="tag">Issue #1349</span>
+        </div>
+      </a>
+      <a href="https://github.com/cometbft/cometbft/pull/6167" class="project-entry">
+        <div class="project-header">
+          <span class="project-name">cometbft/cometbft #6167<span class="version">In review</span></span>
+          <span class="project-meta">fix(consensus)</span>
+        </div>
+        <p class="project-desc">A proposer restarted after signing a proposal no longer rejects its own re-signed proposal ("invalid proposal signature") and loses the round.</p>
+        <div class="project-tags">
+          <span class="tag">Issue #6166</span>
+        </div>
+      </a>
+      <a href="https://github.com/cosmos/evm/pull/1359" class="project-entry">
+        <div class="project-header">
+          <span class="project-name">cosmos/evm #1359<span class="version">In review</span></span>
+          <span class="project-meta">fix(rpc)</span>
+        </div>
+        <p class="project-desc">eth_getBlockByNumber("latest"), eth_getLogs and eth_gasPrice no longer fail with "tx not found" while the newest block is not indexed yet.</p>
+        <div class="project-tags">
+          <span class="tag">Issue #1358</span>
+        </div>
+      </a>
+      <a href="https://github.com/cosmos/evm/pull/1212" class="project-entry">
+        <div class="project-header">
+          <span class="project-name">cosmos/evm #1212<span class="version">In review</span></span>
+          <span class="project-meta">feat</span>
+        </div>
+        <p class="project-desc">Exposes the governance authority address through a precompile query.</p>
+        <div class="project-tags">
+          <span class="tag">Issue #1211</span>
         </div>
       </a>
     </ul>

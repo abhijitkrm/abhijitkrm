@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>evm-hft - Abhijit</title>
-<meta name="description" content="Cosmos-EVM port optimized for HFT trading with custom HotStuff consensus and native CLOB module.">
+<meta name="description" content="Cosmos-EVM chain for HFT trading: HotStuff consensus, native spot and perps order book, 1.18M orders/s on one node.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -371,27 +371,35 @@ code {
     </div>
     <span class="product-name">Cosmos-EVM · Go</span>
     <h1>evm-hft</h1>
-    <p class="subtitle">Cosmos-EVM port optimized for HFT trading. Custom HotStuff consensus engine with ~200ms block time, native CLOB module with parallel matching, trading mempool with P2P gossip, and EVM precompiles for order execution.</p>
+    <p class="subtitle">Cosmos-EVM chain built for HFT trading. Custom HotStuff consensus (switchable with CometBFT by governance upgrade), a native spot and perpetuals order book with a parallel matching engine, trading mempool with P2P gossip, and EVM precompiles for order execution.</p>
     <div class="header-meta">
       <span class="status-tag">In Progress</span>
       <span class="status-tag status-tag--private">Private</span>
     </div>
     <div class="stats">
       <div class="stat">
-        <div class="stat-value">103.6K</div>
-        <div class="stat-label">Peak TPS</div>
+        <div class="stat-value">1.18M</div>
+        <div class="stat-label">Spot orders/s</div>
       </div>
       <div class="stat">
-        <div class="stat-value">~200ms</div>
-        <div class="stat-label">Block Time</div>
+        <div class="stat-value">~750K</div>
+        <div class="stat-label">Perps orders/s</div>
       </div>
       <div class="stat">
-        <div class="stat-value">80x</div>
+        <div class="stat-value">~970K</div>
+        <div class="stat-label">Mixed orders/s</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">~160 ms</div>
+        <div class="stat-label">Block time p50 at 1.18M</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">~15 µs</div>
+        <div class="stat-label">CPU per order</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">900x</div>
         <div class="stat-label">vs Baseline</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">~21µs</div>
-        <div class="stat-label">Per Order</div>
       </div>
     </div>
   </div>
@@ -406,8 +414,10 @@ code {
     </div>
     <div class="section-body">
       <ul class="list">
-        <li>Pipelined 3-chain HotStuff consensus replacing CometBFT</li>
+        <li>Pipelined 3-chain HotStuff consensus; switch to or from CometBFT by governance upgrade</li>
         <li>Native x/clob module with FIFO matching engine</li>
+        <li>Perpetual futures: cross and isolated margin, funding, same-block liquidations</li>
+        <li>Native matching engine with single-writer per pair and its own perps executor</li>
         <li>CLOB precompile for Solidity order execution</li>
         <li>Trading mempool with parallel P2P gossip</li>
         <li>Parallel per-pair matching with lane isolation</li>
@@ -487,7 +497,7 @@ code {
   <section>
     <div class="section-head">
       <div class="section-num">04</div>
-      <h2 class="section-title">Benchmarks<span class="section-meta">TPS Journey</span></h2>
+      <h2 class="section-title">Benchmarks<span class="section-meta">Orders/s journey</span></h2>
     </div>
     <div class="section-body">
       <div class="category">
@@ -560,13 +570,67 @@ code {
           <span class="bench-value">103.6K</span>
         </div>
       </div>
+      <div class="category" style="margin-top: 32px;">
+        <div class="category-label category-label--peach">Native Engine Era (333K → 1.18M)</div>
+      </div>
+      <div class="bench-list">
+        <div class="bench-entry">
+          <span class="bench-label">Oct — native matching engine, single node</span>
+          <span class="bench-value">333K</span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Nov — best single-node run (Ryzen 7700X)</span>
+          <span class="bench-value">998K</span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Dec — spot, HotStuff, one node (Ryzen 9950X)</span>
+          <span class="bench-value">1.18M</span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Dec — spot + perps mixed (73% spot)</span>
+          <span class="bench-value">~970K</span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Dec — perps on its own executor</span>
+          <span class="bench-value">~750K</span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Dec — spot, CometBFT, one node</span>
+          <span class="bench-value">660K</span>
+        </div>
+      </div>
+      <div class="category" style="margin-top: 32px;">
+        <div class="category-label category-label--pink">Latency at full load (Dec, one node)</div>
+      </div>
+      <div class="bench-list">
+        <div class="bench-entry">
+          <span class="bench-label">Block time — spot at 1.18M orders/s</span>
+          <span class="bench-value">160 ms<span class="bench-note">p50 · p90: 310</span></span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Block time — mixed at ~970K orders/s</span>
+          <span class="bench-value">180 ms<span class="bench-note">p50 · p90: 350</span></span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Block time — perps at ~750K orders/s</span>
+          <span class="bench-value">209 ms<span class="bench-note">p50 · p90: 455</span></span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Block time — spot on CometBFT at 660K orders/s</span>
+          <span class="bench-value">383 ms<span class="bench-note">p50 · p90: 473</span></span>
+        </div>
+        <div class="bench-entry">
+          <span class="bench-label">Node CPU per order (intake, mempool, matching, commit)</span>
+          <span class="bench-value">~15 µs</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="section-head">
       <div class="section-num">05</div>
-      <h2 class="section-title">Block Timing<span class="section-meta">ms</span></h2>
+      <h2 class="section-title">Block Timing<span class="section-meta">ms · 103.6K run (Oct)</span></h2>
     </div>
     <div class="bench-list">
       <div class="bench-entry">
@@ -599,7 +663,7 @@ code {
   <section>
     <div class="section-head">
       <div class="section-num">06</div>
-      <h2 class="section-title">Per-Order Breakdown<span class="section-meta">µs/order</span></h2>
+      <h2 class="section-title">Per-Order Breakdown<span class="section-meta">µs/order · 103.6K run (Oct)</span></h2>
     </div>
     <div class="bench-list">
       <div class="bench-entry">

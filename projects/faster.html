@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>faster - Abhijit</title>
-<meta name="description" content="High-performance, real-time EVM block explorer with WebSocket streaming for instant block and transaction visibility.">
+<meta name="description" content="Open-source EVM chain data stack in Rust: live explorer, millisecond history queries, JSON-RPC with uncapped eth_getLogs, reorg-safe GraphQL indexer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -366,29 +366,29 @@ code {
       <span class="nav-sep">/</span>
       <span>faster</span>
     </div>
-    <span class="product-name">Explorer · Go/TS</span>
+    <span class="product-name">EVM Data Stack · Rust/TS</span>
     <h1>faster</h1>
-    <p class="subtitle">High-performance, real-time EVM block explorer. Containerized with WebSocket streaming for instant block and transaction visibility.</p>
+    <p class="subtitle">Open-source chain data stack for EVM networks: a live block explorer, millisecond history queries over any block range, standard JSON-RPC with uncapped eth_getLogs, and a reorg-safe GraphQL indexer. Runs next to any node, one command to start.</p>
     <div class="header-meta">
       <span class="status-tag">In Progress</span>
       <a href="https://github.com/abhijitkrm/faster">GitHub</a>
     </div>
     <div class="stats">
       <div class="stat">
-        <div class="stat-value">Go + React</div>
-        <div class="stat-label">Stack</div>
+        <div class="stat-value">3.4 ms</div>
+        <div class="stat-label">Full-chain log query</div>
       </div>
       <div class="stat">
-        <div class="stat-value">Real-time WS</div>
-        <div class="stat-label">Streaming</div>
+        <div class="stat-value">550/550</div>
+        <div class="stat-label">RPC parity vs reth</div>
       </div>
       <div class="stat">
-        <div class="stat-value">400ms</div>
-        <div class="stat-label">Blocks</div>
+        <div class="stat-value">~250K</div>
+        <div class="stat-label">Explorer ingest tx/s</div>
       </div>
       <div class="stat">
-        <div class="stat-value">50+</div>
-        <div class="stat-label">TPS</div>
+        <div class="stat-value">0.04 ms</div>
+        <div class="stat-label">Tx lookup</div>
       </div>
     </div>
   </div>
@@ -399,16 +399,14 @@ code {
   <section>
     <div class="section-head">
       <div class="section-num">01</div>
-      <h2 class="section-title">Features</h2>
+      <h2 class="section-title">Components<span class="section-meta">One monorepo, four projects</span></h2>
     </div>
     <div class="section-body">
       <ul class="list">
-        <li>Live data streaming via WebSocket</li>
-        <li>Concurrent block fetching with goroutines</li>
-        <li>Per-address tracking with transaction history</li>
-        <li>Real-time TPS calculation</li>
-        <li>Resumable indexing with checkpoint persistence</li>
-        <li>Minimalist React UI</li>
+        <li><a href="https://github.com/abhijitkrm/faster/tree/main/faster-explorer"><code>faster-explorer</code></a> — Rust indexer, REST API and WebSocket feed in one process over an embedded RocksDB store, with a React UI: verified contracts, decoded calls and events, tokens and holders, internal transactions, reorg handling</li>
+        <li><a href="https://github.com/abhijitkrm/faster/tree/main/faster-sync"><code>faster-sync</code></a> — Rust history API: finalized blocks in immutable Parquet chunks with per-chunk filters, the unfinalized tip in RocksDB with reorg rollback; ingests over JSON-RPC or in-process from reth</li>
+        <li><a href="https://github.com/abhijitkrm/faster/tree/main/faster-rpc"><code>faster-rpc</code></a> — Rust Ethereum JSON-RPC served from faster-sync: eth_getLogs over any range, newHeads/logs subscriptions with reorg notices; state calls and writes go to the node</li>
+        <li><a href="https://github.com/abhijitkrm/faster/tree/main/faster-index"><code>faster-index</code></a> — TypeScript indexing framework: contracts and events in YAML, handlers in TypeScript, Postgres entities and a GraphQL API</li>
       </ul>
     </div>
   </section>
@@ -420,16 +418,17 @@ code {
     </div>
     <div class="section-body">
       <div class="category">
-        <div class="category-label category-label--mint">Data Pipeline</div>
+        <div class="category-label category-label--mint">Ingest once, serve many</div>
         <ul class="list">
-          <li>EVM RPC → Go Indexer → Redis Streams → PostgreSQL → Go API → WebSocket → Browser</li>
+          <li>EVM node → faster-sync → faster-rpc / faster-index → dapps, wallets, analytics</li>
+          <li>faster-sync reads each block from the node once; everything else reads from faster-sync</li>
         </ul>
       </div>
       <div class="category">
-        <div class="category-label category-label--cyan">Backend</div>
+        <div class="category-label category-label--cyan">History vs tip</div>
         <ul class="list">
-          <li>Goroutine-based WebSocket handlers</li>
-          <li>Redis checkpoint persistence</li>
+          <li>Finalized history never changes: Parquet chunks with binary fuse filters over addresses, topics, senders and selectors</li>
+          <li>The recent tip lives in RocksDB with parent-hash checks; a reorg rolls it back for every consumer</li>
         </ul>
       </div>
     </div>
@@ -438,63 +437,46 @@ code {
   <section>
     <div class="section-head">
       <div class="section-num">03</div>
-      <h2 class="section-title">Stack</h2>
+      <h2 class="section-title">Benchmarks</h2>
     </div>
-    <div class="section-body">
-      <ul class="list">
-        <li><code>Go</code> — Indexer, API server</li>
-        <li><code>Redis Streams</code> — Message queue and checkpoint persistence</li>
-        <li><code>PostgreSQL 15</code> — Block and transaction storage</li>
-        <li><code>React 18</code> — Frontend UI</li>
-        <li><code>Vite</code> — Build tooling</li>
-        <li><code>Docker, Docker Compose</code> — Containerization</li>
-      </ul>
+    <div class="bench-list">
+      <div class="bench-entry">
+        <span class="bench-label">One contract's logs across the whole chain</span>
+        <span class="bench-value">3.4 ms</span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">Busiest contract (511K logs)</span>
+        <span class="bench-value">49 ms</span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">Ethereum mainnet, common topic filter</span>
+        <span class="bench-value">5–7 ms</span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">JSON-RPC parity with reth (mainnet)</span>
+        <span class="bench-value">550 / 550</span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">All USDT transfers, 3,163 mainnet blocks (320,366 events)</span>
+        <span class="bench-value">16 s</span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">Explorer ingest (synthetic chain)</span>
+        <span class="bench-value">~250K tx/s</span>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="section-head">
       <div class="section-num">04</div>
-      <h2 class="section-title">Benchmarks</h2>
+      <h2 class="section-title">Quick start</h2>
     </div>
-    <div class="bench-list">
-      <div class="bench-entry">
-        <span class="bench-label">Block time</span>
-        <span class="bench-value">400ms</span>
-      </div>
-      <div class="bench-entry">
-        <span class="bench-label">Transactions per block</span>
-        <span class="bench-value">50+</span>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <div class="section-num">05</div>
-      <h2 class="section-title">Ports</h2>
-    </div>
-    <div class="bench-list">
-      <div class="bench-entry">
-        <span class="bench-label">Frontend</span>
-        <span class="bench-value">4001</span>
-      </div>
-      <div class="bench-entry">
-        <span class="bench-label">API</span>
-        <span class="bench-value">4000</span>
-      </div>
-      <div class="bench-entry">
-        <span class="bench-label">Indexer</span>
-        <span class="bench-value">3102</span>
-      </div>
-      <div class="bench-entry">
-        <span class="bench-label">PostgreSQL</span>
-        <span class="bench-value">5432</span>
-      </div>
-      <div class="bench-entry">
-        <span class="bench-label">Redis</span>
-        <span class="bench-value">6379</span>
-      </div>
+    <div class="section-body">
+      <ul class="list">
+        <li><code>./fasterctl up demo</code> — whole stack against a synthetic chain, Docker only</li>
+        <li><code>./fasterctl up explorer</code> · <code>data</code> · <code>index</code> · <code>all</code> — pick the parts you need against your own node</li>
+      </ul>
     </div>
   </section>
 
