@@ -29,7 +29,7 @@ Cosmos-EVM chain built for HFT trading: HotStuff consensus (switchable with Come
 Go port of MonadBFT, pipelined two-phase BFT consensus for Cosmos-EVM: consensus core, deterministic swarm, WAL persistence, ABCI bridge running 4-node evmd testnets.
 
 **[oxide](https://abhijitkrm.com/projects/oxide)** `L1 stack · Rust` `Private` `In Progress`
-An ultra-low-latency, high-throughput L1 stack built on Rust from ground up using first principles aiming for HFT.
+An ultra-low-latency, high-throughput L1 built in Rust from first principles for HFT, where the order book is the chain: ~925K orders/s committed through real consensus at 23 ms blocks; matching engine 74 ns per order (13.5M orders/s on one core).
 
 **[sona](https://github.com/abhijitkrm/sona)** `Design system · HTML/CSS`
 Token-enforced design system for landing pages and printable documents: canonical register, self-contained templates, drift-guard checker.
