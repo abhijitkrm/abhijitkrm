@@ -388,8 +388,8 @@ code {
         <div class="stat-label">Orders/s through consensus</div>
       </div>
       <div class="stat">
-        <div class="stat-value">23 ms</div>
-        <div class="stat-label">Block time at that load</div>
+        <div class="stat-value">6–23 ms</div>
+        <div class="stat-label">Block time, 214K–925K orders/s</div>
       </div>
       <div class="stat">
         <div class="stat-value">74 ns</div>
@@ -416,6 +416,8 @@ code {
         <li>Matching engine: 13.5M orders/s on one core, 74 ns per order (measured)</li>
         <li>oxideBFT pipelined 2-chain HotStuff consensus</li>
         <li>~0.85–0.93M orders/s committed through real consensus (measured)</li>
+        <li>6–8 ms blocks at 214–428K orders/s, 23–37 ms at peak load (measured)</li>
+        <li>24–29K EVM transfers/s committed through real consensus (measured)</li>
         <li>Target: 50–100 ms blocks, 150–250 ms full finality</li>
         <li>Target: 1–5 gigagas/s sustained EVM throughput (~2.5 GG/s measured in a single-node microbenchmark)</li>
         <li>Zero-fee orders for funded accounts; deposits and withdrawals pay fees</li>
@@ -499,6 +501,22 @@ code {
         <span class="bench-value">852K orders/s<span class="bench-note">30 ms blocks</span></span>
       </div>
       <div class="bench-entry">
+        <span class="bench-label">Through consensus — 4 validators × 3 cores, below peak</span>
+        <span class="bench-value">428K orders/s<span class="bench-note">8 ms blocks</span></span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">Through consensus — 4 validators × 3 cores, light load</span>
+        <span class="bench-value">214K orders/s<span class="bench-note">6 ms blocks</span></span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">Through consensus — EVM transfers, 3 validators × 8 threads (SMT)</span>
+        <span class="bench-value">29.2K tx/s<span class="bench-note">10 ms blocks</span></span>
+      </div>
+      <div class="bench-entry">
+        <span class="bench-label">Through consensus — EVM transfers, 4 validators × 3 cores</span>
+        <span class="bench-value">25.3K tx/s<span class="bench-note">15 ms blocks</span></span>
+      </div>
+      <div class="bench-entry">
         <span class="bench-label">Engine — one shard, no auth</span>
         <span class="bench-value">13.5M orders/s<span class="bench-note">74 ns/order</span></span>
       </div>
@@ -548,10 +566,10 @@ code {
     </div>
     <div class="section-body">
       <ul class="list">
-        <li>11 fuzz targets with committed corpus</li>
+        <li>15 fuzz targets with committed corpus</li>
         <li>10k chaos simulation scenarios</li>
         <li>TLA+ formal model of oxideBFT</li>
-        <li>2,048 passing tests</li>
+        <li>2,600 passing tests</li>
         <li>HFT audit completed</li>
       </ul>
     </div>
